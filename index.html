@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エンタメ業界新規事業研究サイト</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ff6b6b;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: #ff6b6b;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ff6b6b;
+        }
+
+        .section h3 {
+            color: #c44569;
+            font-size: 1.5rem;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #c44569;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h4 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .highlight h3 {
+            color: white;
+            border-left-color: white;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .startup-card {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #c44569;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .startup-card h4 {
+            color: #c44569;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .startup-card .tag {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px 5px 5px 0;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                padding: 8px;
+                position: relative;
+                top: 0;
+            }
+
+            nav ul {
+                flex-direction: row;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                padding: 6px 10px;
+                font-size: 0.85rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff6b6b;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            background: #c44569;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎬 エンタメ業界新規事業研究サイト</h1>
+        <p>エンターテインメント業界の現状と未来を知り、新規事業のヒントを得る</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="#overview">業界概要</a></li>
+                <li><a href="#business-types">ビジネスの種類</a></li>
+                <li><a href="#jobs">エンタメの仕事</a></li>
+                <li><a href="#startups">スタートアップ事例</a></li>
+                <li><a href="#challenges">業界の課題</a></li>
+                <li><a href="#opportunities">ビジネス機会</a></li>
+                <li><a href="#entrepreneur">起業家の提案</a></li>
+                <li><a href="#sony">Sonyの戦略</a></li>
+            </ul>
+        </nav>
+
+        <!-- 業界概要 -->
+        <section id="overview" class="section">
+            <h2>📊 エンターテインメント業界の概要</h2>
+
+            <div class="highlight">
+                <h3>市場規模と成長性</h3>
+                <p>日本のエンターテインメント市場は<strong>約13兆円</strong>規模で、デジタル化とグローバル展開により今後も継続的な成長が見込まれています。特にサブスクリプション型サービスやライブエンタメの復活により、新たな成長フェーズに突入しています。</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">13兆円</div>
+                    <div class="label">国内エンタメ市場規模<br>(2024年)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">3.4兆円</div>
+                    <div class="label">音楽市場<br>(世界6位)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2,800億円</div>
+                    <div class="label">映画興行収入<br>(2024年)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2兆円</div>
+                    <div class="label">ゲーム市場<br>(国内)</div>
+                </div>
+            </div>
+
+            <h3>エンタメ市場のトレンド</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🌐 デジタルシフト</h4>
+                    <p>音楽・映像のストリーミング配信が主流に。Netflix、Spotify、Apple Musicなどのサブスクリプションサービスが急成長。CD・DVDからデジタル配信への完全移行が進行中。</p>
+                </div>
+                <div class="card">
+                    <h4>🎮 メタバース・Web3</h4>
+                    <p>仮想空間でのライブイベント、NFTアート、ゲーム内経済圏など、新しい形のエンターテインメント体験が登場。次世代のファンエンゲージメントツールとして注目。</p>
+                </div>
+                <div class="card">
+                    <h4>🌏 グローバル展開</h4>
+                    <p>日本のアニメ、ゲーム、音楽が世界で人気。特にアニメ市場は海外売上が国内を上回り、日本発のコンテンツが世界で愛される時代に。</p>
+                </div>
+                <div class="card">
+                    <h4>🎪 ライブエンタメ復活</h4>
+                    <p>コロナ後、音楽フェス・コンサート・舞台などのライブイベントが復活。体験型エンタメへの需要が急増し、オンラインとリアルのハイブリッド化が進展。</p>
+                </div>
+                <div class="card">
+                    <h4>🤖 AI×クリエイティブ</h4>
+                    <p>AIによる楽曲制作、動画生成、シナリオ作成など、テクノロジーとクリエイティブの融合が加速。新しい創作手法とビジネスモデルが誕生。</p>
+                </div>
+                <div class="card">
+                    <h4>📱 ショート動画革命</h4>
+                    <p>TikTok、YouTube Shortsなどショート動画プラットフォームが主流に。Z世代を中心に新しいエンタメ消費スタイルが定着。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ビジネスの種類 -->
+        <section id="business-types" class="section">
+            <h2>🎯 エンタメビジネスの種類</h2>
+
+            <div class="info">
+                <strong>エンターテインメント業界とは？</strong><br>
+                音楽、映画、ゲーム、アニメ、イベント、配信サービスなど、人々に楽しさや感動を提供するあらゆるビジネスを指します。クリエイティブ産業の中核を担う重要な産業です。
+            </div>
+
+            <h3>主要なエンタメビジネス領域</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎵 音楽ビジネス</h4>
+                    <ul>
+                        <li><strong>ストリーミング配信：</strong>Spotify、Apple Music、Amazon Music</li>
+                        <li><strong>ライブ・コンサート：</strong>フェス、アリーナツアー、ライブハウス</li>
+                        <li><strong>音楽制作：</strong>レコーディング、プロデュース、作詞作曲</li>
+                        <li><strong>音楽出版：</strong>著作権管理、楽譜出版</li>
+                        <li><strong>マネジメント：</strong>アーティスト育成、プロモーション</li>
+                        <li><strong>フェス運営：</strong>Fuji Rock、SUMMER SONIC等</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎬 映像・映画</h4>
+                    <ul>
+                        <li><strong>映画製作：</strong>劇場映画、配給、興行</li>
+                        <li><strong>ストリーミング：</strong>Netflix、Prime Video、Disney+</li>
+                        <li><strong>テレビ番組：</strong>制作会社、放送局</li>
+                        <li><strong>ドラマ制作：</strong>地上波、配信オリジナル</li>
+                        <li><strong>映像制作：</strong>CM、MV、企業VP</li>
+                        <li><strong>劇場運営：</strong>シネコン、ミニシアター</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎮 ゲーム</h4>
+                    <ul>
+                        <li><strong>コンシューマーゲーム：</strong>PlayStation、Nintendo Switch</li>
+                        <li><strong>モバイルゲーム：</strong>スマホアプリ、ソーシャルゲーム</li>
+                        <li><strong>PCゲーム：</strong>Steam、Epic Games</li>
+                        <li><strong>eスポーツ：</strong>競技大会、プロチーム運営</li>
+                        <li><strong>ゲーム配信：</strong>Twitch、YouTube Gaming</li>
+                        <li><strong>VR/ARゲーム：</strong>次世代ゲーム体験</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>📺 アニメ・漫画</h4>
+                    <ul>
+                        <li><strong>アニメ制作：</strong>TV、劇場版、OVA</li>
+                        <li><strong>漫画出版：</strong>週刊誌、単行本、電子書籍</li>
+                        <li><strong>キャラクター IP：</strong>版権管理、グッズ展開</li>
+                        <li><strong>声優事業：</strong>マネジメント、育成</li>
+                        <li><strong>アニメ配信：</strong>Crunchyroll、dアニメストア</li>
+                        <li><strong>イベント：</strong>コミケ、アニメエキスポ</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎪 イベント・ライブ</h4>
+                    <ul>
+                        <li><strong>音楽フェス：</strong>大規模野外フェスティバル</li>
+                        <li><strong>舞台・演劇：</strong>ミュージカル、ストレートプレイ</li>
+                        <li><strong>お笑いライブ：</strong>劇場、ツアー</li>
+                        <li><strong>スポーツイベント：</strong>試合興行、ファンイベント</li>
+                        <li><strong>展示会：</strong>美術展、企画展</li>
+                        <li><strong>体験型イベント：</strong>テーマパーク、エスケープルーム</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>📱 デジタルコンテンツ</h4>
+                    <ul>
+                        <li><strong>動画配信：</strong>YouTube、TikTok、Instagram</li>
+                        <li><strong>ポッドキャスト：</strong>音声コンテンツ配信</li>
+                        <li><strong>ライブ配信：</strong>ライブコマース、バーチャルライブ</li>
+                        <li><strong>NFTアート：</strong>デジタルアート販売</li>
+                        <li><strong>メタバース：</strong>仮想空間イベント</li>
+                        <li><strong>クリエイターエコノミー：</strong>個人クリエイター支援</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>エンタメビジネスの収益構造</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>💰 直接販売モデル</h4>
+                    <p>CD、DVD、ゲームソフト、映画チケット、ライブチケットなどの直接販売。従来型だが、依然として重要な収益源。</p>
+                </div>
+                <div class="card">
+                    <h4>📅 サブスクリプション</h4>
+                    <p>月額定額制の配信サービス。安定的な収益が見込め、現在のエンタメビジネスの主流モデル。</p>
+                </div>
+                <div class="card">
+                    <h4>📺 広告モデル</h4>
+                    <p>無料で提供し広告収入を得る。YouTube、TikTokなどが該当。リーチを最大化できる。</p>
+                </div>
+                <div class="card">
+                    <h4>🎁 IP・ライセンス</h4>
+                    <p>キャラクター版権、楽曲使用料など。グッズ、コラボカフェ、テーマパークなど多様な展開が可能。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- エンタメの仕事 -->
+        <section id="jobs" class="section">
+            <h2>👨‍🎤 エンターテインメント業界の仕事</h2>
+
+            <div class="info">
+                <strong>エンタメ業界の働き方</strong><br>
+                クリエイター、プロデューサー、マーケター、エンジニアなど多様な職種が協力してコンテンツを生み出します。近年はフリーランスや業務委託など、柔軟な働き方も増加しています。
+            </div>
+
+            <h3>主要な職種とキャリアパス</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎨 クリエイター系</h4>
+                    <ul>
+                        <li><strong>音楽プロデューサー：</strong>楽曲制作、アーティスト育成、サウンドディレクション</li>
+                        <li><strong>映像ディレクター：</strong>映画・ドラマ・CM・MVの演出</li>
+                        <li><strong>ゲームクリエイター：</strong>企画、シナリオ、デザイン、プログラミング</li>
+                        <li><strong>アニメーター：</strong>作画、動画、演出、監督</li>
+                        <li><strong>脚本家：</strong>映画、ドラマ、アニメのシナリオ執筆</li>
+                        <li><strong>作詞家・作曲家：</strong>音楽制作、編曲</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎬 制作・プロデュース系</h4>
+                    <ul>
+                        <li><strong>映画プロデューサー：</strong>企画立案、資金調達、制作管理</li>
+                        <li><strong>レコードプロデューサー：</strong>音源制作、アーティスト育成</li>
+                        <li><strong>イベントプロデューサー：</strong>ライブ・フェス企画運営</li>
+                        <li><strong>番組制作ディレクター：</strong>TV番組の企画・演出</li>
+                        <li><strong>舞台監督：</strong>演劇・ミュージカルの演出・制作</li>
+                        <li><strong>ゲームプロデューサー：</strong>ゲーム開発の統括</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>📢 マーケティング・宣伝系</h4>
+                    <ul>
+                        <li><strong>宣伝プロデューサー：</strong>映画・コンテンツの宣伝戦略</li>
+                        <li><strong>SNSマーケター：</strong>ソーシャルメディア運用</li>
+                        <li><strong>PRマネージャー：</strong>メディア対応、広報活動</li>
+                        <li><strong>デジタルマーケター：</strong>オンライン広告、データ分析</li>
+                        <li><strong>ブランドマネージャー：</strong>IP管理、ブランド戦略</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>💼 ビジネス系</h4>
+                    <ul>
+                        <li><strong>アーティストマネージャー：</strong>タレント・アーティスト管理</li>
+                        <li><strong>版権管理：</strong>著作権・IP管理、ライセンス交渉</li>
+                        <li><strong>配給・営業：</strong>映画配給、興行、販売戦略</li>
+                        <li><strong>契約・法務：</strong>契約書作成、法的リスク管理</li>
+                        <li><strong>経営企画：</strong>事業戦略、M&A、資金調達</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>💻 テクノロジー系</h4>
+                    <ul>
+                        <li><strong>プラットフォームエンジニア：</strong>配信サービス開発・運用</li>
+                        <li><strong>データサイエンティスト：</strong>視聴データ分析、レコメンド開発</li>
+                        <li><strong>VFXアーティスト：</strong>視覚効果制作</li>
+                        <li><strong>サウンドエンジニア：</strong>録音、ミキシング、マスタリング</li>
+                        <li><strong>UIデザイナー：</strong>アプリ・サービスのデザイン</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🎤 パフォーマー系</h4>
+                    <ul>
+                        <li><strong>アーティスト：</strong>歌手、バンド、ソロアクト</li>
+                        <li><strong>俳優：</strong>映画、ドラマ、舞台</li>
+                        <li><strong>声優：</strong>アニメ、ゲーム、吹き替え</li>
+                        <li><strong>お笑い芸人：</strong>漫才、コント、MC</li>
+                        <li><strong>インフルエンサー：</strong>YouTube、SNS配信</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>エンタメ業界のキャリアパス例（音楽プロデューサー）</h3>
+            <div class="startup-card">
+                <h4>キャリアステップ</h4>
+                <ul>
+                    <li><strong>1-3年目：</strong>アシスタントディレクター、制作進行管理、スタジオワーク</li>
+                    <li><strong>3-5年目：</strong>ディレクター、楽曲ディレクション、アーティストサポート</li>
+                    <li><strong>5-10年目：</strong>プロデューサー、企画立案、アーティスト育成</li>
+                    <li><strong>10年目以降：</strong>エグゼクティブプロデューサー、レーベル運営、独立</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>年収レンジ：</strong>400万円（新卒）→ 600-800万円（中堅）→ 1,000-3,000万円+（トップクラス）</p>
+            </div>
+
+            <div class="success">
+                <h3>エンタメ業界で求められるスキル</h3>
+                <ul>
+                    <li><strong>クリエイティビティ：</strong>新しいアイデア、独自の視点、表現力</li>
+                    <li><strong>トレンド感度：</strong>最新の流行、技術、カルチャーへの敏感さ</li>
+                    <li><strong>コミュニケーション力：</strong>多様な人材との協業、交渉力</li>
+                    <li><strong>ビジネススキル：</strong>収益化、マーケティング、数値管理</li>
+                    <li><strong>デジタルリテラシー：</strong>SNS、配信、データ分析の理解</li>
+                    <li><strong>グローバル視点：</strong>海外展開、異文化理解、英語力</li>
+                    <li><strong>実行力：</strong>アイデアを形にする推進力、プロジェクト管理</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- スタートアップ事例 -->
+        <section id="startups" class="section">
+            <h2>🚀 エンタメ業界スタートアップ事例</h2>
+
+            <div class="info">
+                <p>エンタメ業界では、テクノロジーを活用した新しいサービスやプラットフォームを提供するスタートアップが急増しています。従来のビジネスモデルを破壊し、新しい価値を生み出す企業が注目されています。</p>
+            </div>
+
+            <div class="startup-card">
+                <h4>TuneCore Japan（チューンコア・ジャパン）</h4>
+                <div class="tag">音楽配信</div>
+                <div class="tag">アーティスト支援</div>
+                <div class="tag">デジタル流通</div>
+                <p><strong>サービス内容：</strong></p>
+                <p>インディーズアーティストが自分の楽曲をSpotify、Apple Musicなど世界中の音楽配信サービスに配信できるプラットフォーム。レーベルを通さず、個人アーティストが直接配信可能。</p>
+                <p><strong>成功のポイント：</strong></p>
+                <ul>
+                    <li>従来のレーベル契約が不要、アーティストが100%印税を受け取れる仕組み</li>
+                    <li>年間4,000円程度の低価格で世界配信が可能</li>
+                    <li>クリエイターエコノミーの波に乗り、急成長</li>
+                    <li>アーティストファーストのビジネスモデルで支持を獲得</li>
+                </ul>
+            </div>
+
+            <div class="startup-card">
+                <h4>mixi（ミクシィ）- モンスターストライク</h4>
+                <div class="tag">モバイルゲーム</div>
+                <div class="tag">V字回復</div>
+                <div class="tag">IPビジネス</div>
+                <p><strong>サービス内容：</strong></p>
+                <p>「モンスターストライク（モンスト）」の大ヒットにより、SNS事業から見事にV字回復を果たした事例。スマホゲームの金字塔として君臨。</p>
+                <p><strong>成功のポイント：</strong></p>
+                <ul>
+                    <li>累計売上1兆円超えの超メガヒット作品</li>
+                    <li>「ひっぱりアクション」という独自のゲーム体験</li>
+                    <li>継続的なアップデート、コラボイベントでユーザーを飽きさせない</li>
+                    <li>eスポーツ展開、アニメ化など多角的なIP活用</li>
+                    <li>SNS時代からゲーム企業へのピボットに成功</li>
+                </ul>
+            </div>
+
+            <div class="startup-card">
+                <h4>anycolor（エニーカラー）- にじさんじ</h4>
+                <div class="tag">VTuber</div>
+                <div class="tag">バーチャルタレント</div>
+                <div class="tag">上場企業</div>
+                <p><strong>サービス内容：</strong></p>
+                <p>バーチャルライバーグループ「にじさんじ」を運営。VTuber事業の先駆者として、2022年に東証グロース市場に上場。</p>
+                <p><strong>成功のポイント：</strong></p>
+                <ul>
+                    <li>2023年4月期売上高約200億円、営業利益約50億円を達成</li>
+                    <li>200名以上のバーチャルライバーが所属する大規模プロダクション</li>
+                    <li>YouTube、配信、グッズ、イベントなど多角的な収益化</li>
+                    <li>ライバーの個性を活かしたマネジメント戦略</li>
+                    <li>新しいエンタメの形「バーチャルタレント」を確立</li>
+                </ul>
+            </div>
+
+            <div class="startup-card">
+                <h4>SPWN（スポーン）</h4>
+                <div class="tag">バーチャルライブ</div>
+                <div class="tag">3Dライブ配信</div>
+                <div class="tag">メタバース</div>
+                <p><strong>サービス内容：</strong></p>
+                <p>バーチャル空間でのライブ配信プラットフォーム。アーティストのライブやイベントを3D空間で体験できる。</p>
+                <p><strong>成功のポイント：</strong></p>
+                <ul>
+                    <li>コロナ禍でライブエンタメのオンライン化需要を捉える</li>
+                    <li>有料チケット制で、リアルライブに近い収益モデルを実現</li>
+                    <li>3D空間でのインタラクティブな体験を提供</li>
+                    <li>アニメ、VTuber、音楽など幅広いジャンルに対応</li>
+                </ul>
+            </div>
+
+            <div class="startup-card">
+                <h4>プレイド - KARTE for エンタメ</h4>
+                <div class="tag">顧客体験</div>
+                <div class="tag">パーソナライゼーション</div>
+                <div class="tag">データ分析</div>
+                <p><strong>サービス内容：</strong></p>
+                <p>エンタメ業界向けの顧客体験プラットフォーム。視聴データやユーザー行動を分析し、パーソナライズされたコンテンツ推薦を実現。</p>
+                <p><strong>成功のポイント：</strong></p>
+                <ul>
+                    <li>大手配信サービス、エンタメ企業が続々導入</li>
+                    <li>リアルタイムでユーザー行動を分析、最適なコンテンツを提案</li>
+                    <li>解約率低下、視聴時間増加など具体的な成果を創出</li>
+                    <li>エンタメ業界特有のニーズに特化した機能</li>
+                </ul>
+            </div>
+
+            <h3>その他の注目スタートアップ分野</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>NFT・Web3</h4>
+                    <p>デジタルアート、音楽NFT、メタバース空間での新しいファンエンゲージメント手法を提供。</p>
+                </div>
+                <div class="card">
+                    <h4>AI音楽生成</h4>
+                    <p>AIを活用した楽曲制作、ボーカル合成、ミキシング支援ツール。クリエイター支援。</p>
+                </div>
+                <div class="card">
+                    <h4>ライブ配信特化</h4>
+                    <p>ライブコマース、投げ銭機能、インタラクティブ配信など、新しい配信体験。</p>
+                </div>
+                <div class="card">
+                    <h4>インディーズ支援</h4>
+                    <p>個人クリエイター向けの制作ツール、資金調達、配信サポート。</p>
+                </div>
+                <div class="card">
+                    <h4>イベント DX</h4>
+                    <p>電子チケット、入場管理、グッズ販売、ファンクラブ運営の統合プラットフォーム。</p>
+                </div>
+                <div class="card">
+                    <h4>版権管理 Tech</h4>
+                    <p>著作権管理、印税分配、ライセンス契約をブロックチェーンで効率化。</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <h3>スタートアップ成功の共通点</h3>
+                <ul>
+                    <li><strong>クリエイターファースト：</strong>作り手の課題解決、収益最大化を支援</li>
+                    <li><strong>テクノロジー活用：</strong>AI、ブロックチェーン、メタバースなど最新技術の活用</li>
+                    <li><strong>新しい体験価値：</strong>既存にない全く新しいエンタメ体験の創造</li>
+                    <li><strong>データドリブン：</strong>ユーザーデータを活用したパーソナライゼーション</li>
+                    <li><strong>グローバル展開：</strong>最初から世界を見据えたサービス設計</li>
+                    <li><strong>コミュニティ形成：</strong>ファンとの強い絆、エンゲージメント重視</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 業界の課題 -->
+        <section id="challenges" class="section">
+            <h2>⚠️ エンターテインメント業界の課題</h2>
+
+            <div class="highlight">
+                <h3>激変するエンタメ産業の現状</h3>
+                <p>デジタル化、グローバル競争、AI台頭により、従来のビジネスモデルが大きく揺らいでいます。<strong>変革に適応できる企業だけが生き残る</strong>時代に突入しました。</p>
+            </div>
+
+            <h3>エンタメ業界が直面する主要課題</h3>
+
+            <div class="card">
+                <h4>1. 収益モデルの転換</h4>
+                <ul>
+                    <li><strong>物理からデジタルへ：</strong>CD・DVDの売上激減、配信への完全シフト</li>
+                    <li><strong>収益の二極化：</strong>
+                        <ul>
+                            <li>トップアーティスト・作品に収益が集中</li>
+                            <li>中堅以下のクリエイターの収益確保が困難</li>
+                            <li>ストリーミング単価の低さ（1再生0.3-1円程度）</li>
+                        </ul>
+                    </li>
+                    <li><strong>広告モデルの限界：</strong>広告単価の下落、視聴者の広告離れ</li>
+                    <li><strong>海賊版・違法配信：</strong>正規サービスの収益を圧迫</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>2. クリエイターの労働環境</h4>
+                <ul>
+                    <li><strong>低賃金・長時間労働：</strong>特にアニメ業界、映像制作現場で深刻</li>
+                    <li><strong>不安定な雇用：</strong>
+                        <ul>
+                            <li>フリーランス・業務委託が主流で収入が不安定</li>
+                            <li>社会保険、福利厚生の不足</li>
+                            <li>老後の生活保障がない</li>
+                        </ul>
+                    </li>
+                    <li><strong>キャリアパスの不透明さ：</strong>スキルアップ、昇進の道筋が見えにくい</li>
+                    <li><strong>人材流出：</strong>優秀な人材が海外や他業界へ流出</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>3. グローバル競争の激化</h4>
+                <ul>
+                    <li><strong>海外プラットフォームの台頭：</strong>Netflix、Spotify、YouTubeなど海外勢が市場を席巻</li>
+                    <li><strong>制作費の差：</strong>
+                        <ul>
+                            <li>ハリウッド映画：数百億円</li>
+                            <li>日本映画：数億円〜数十億円</li>
+                            <li>クオリティ・スケールで圧倒的な差</li>
+                        </ul>
+                    </li>
+                    <li><strong>海外作品の流入：</strong>韓国ドラマ、中国アニメなど近隣国の躍進</li>
+                    <li><strong>人材の国際競争：</strong>クリエイターの奪い合い、報酬格差</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>4. 技術革新への対応</h4>
+                <ul>
+                    <li><strong>AI生成コンテンツ：</strong>
+                        <ul>
+                            <li>AIによる楽曲制作、イラスト生成、動画作成</li>
+                            <li>クリエイターの仕事を奪う可能性</li>
+                            <li>著作権、オリジナリティの問題</li>
+                        </ul>
+                    </li>
+                    <li><strong>メタバース・Web3：</strong>新しい技術への投資負担、ビジネスモデルの不確実性</li>
+                    <li><strong>デジタル人材不足：</strong>エンジニア、データサイエンティストが不足</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>5. コンテンツ飽和・消費の変化</h4>
+                <ul>
+                    <li><strong>コンテンツ過多：</strong>選択肢が多すぎて注目を集めにくい</li>
+                    <li><strong>短尺化：</strong>
+                        <ul>
+                            <li>TikTok、YouTube Shortsなど短尺動画が主流</li>
+                            <li>長尺コンテンツの消費減少</li>
+                            <li>集中力の低下</li>
+                        </ul>
+                    </li>
+                    <li><strong>世代ギャップ：</strong>Z世代と従来世代で消費行動が大きく異なる</li>
+                    <li><strong>マネタイズの難しさ：</strong>無料コンテンツに慣れ、課金への抵抗感</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>6. イベント・ライブ事業のリスク</h4>
+                <ul>
+                    <li><strong>天候・災害リスク：</strong>野外イベントの中止リスク</li>
+                    <li><strong>会場確保：</strong>大型会場の不足、コスト上昇</li>
+                    <li><strong>転売問題：</strong>チケット高額転売、ファンが買えない</li>
+                    <li><strong>安全管理：</strong>大規模イベントでの事故リスク、警備コスト</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <h3>著作権・知的財産の課題</h3>
+                <ul>
+                    <li><strong>海賊版・違法アップロード：</strong>正規サービスの収益を大きく損なう</li>
+                    <li><strong>権利処理の複雑さ：</strong>楽曲使用、映像化などの権利処理に時間とコストがかかる</li>
+                    <li><strong>二次創作の扱い：</strong>ファンアートと著作権侵害の境界が曖昧</li>
+                    <li><strong>国際的な権利保護：</strong>国ごとに法制度が異なり、海外での保護が困難</li>
+                </ul>
+            </div>
+
+            <h3>求められる対策</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>収益多角化</h4>
+                    <ul>
+                        <li>配信、ライブ、グッズ、NFTなど複数の収益源確保</li>
+                        <li>サブスク×広告のハイブリッドモデル</li>
+                        <li>IP の最大活用（アニメ化、ゲーム化、コラボ）</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>クリエイター支援</h4>
+                    <ul>
+                        <li>適正な報酬体系の確立</li>
+                        <li>クラウドファンディング、投げ銭機能</li>
+                        <li>制作環境の改善、効率化ツール導入</li>
+                        <li>セーフティネットの整備</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>テクノロジー活用</h4>
+                    <ul>
+                        <li>AIをクリエイターの補助ツールとして活用</li>
+                        <li>データ分析によるヒット予測</li>
+                        <li>ブロックチェーンで権利管理を効率化</li>
+                        <li>メタバースで新しい体験価値創出</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>グローバル展開</h4>
+                    <ul>
+                        <li>海外配信プラットフォームとの提携</li>
+                        <li>多言語対応、ローカライゼーション</li>
+                        <li>海外プロモーション強化</li>
+                        <li>国際共同制作</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ビジネス機会 -->
+        <section id="opportunities" class="section">
+            <h2>💡 新規事業のビジネス機会</h2>
+
+            <div class="success">
+                <h3>なぜ今、エンタメ業界なのか？</h3>
+                <ul>
+                    <li><strong>市場の成長性：</strong>デジタル化、グローバル化により市場は拡大中</li>
+                    <li><strong>技術革新：</strong>AI、メタバース、Web3など新技術で新市場が生まれている</li>
+                    <li><strong>クリエイターエコノミー：</strong>個人が稼げる時代、支援ビジネスに機会</li>
+                    <li><strong>日本の強み：</strong>アニメ、ゲーム、音楽など世界で評価されるコンテンツ力</li>
+                    <li><strong>課題が明確：</strong>解決すべき問題が多く、新規参入の余地が大きい</li>
+                </ul>
+            </div>
+
+            <h3>有望なビジネス領域</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎵 音楽 Tech</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>AI作曲・編曲支援ツール</li>
+                        <li>インディーズアーティスト配信サポート</li>
+                        <li>ライブ配信プラットフォーム</li>
+                        <li>音楽NFTマーケットプレイス</li>
+                        <li>著作権管理・印税分配システム</li>
+                    </ul>
+                    <p><strong>市場性：</strong>高い（クリエイター急増、配信需要大）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🎬 映像制作 DX</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>AI 動画編集ツール</li>
+                        <li>クラウド型制作管理システム</li>
+                        <li>VFX 自動生成ツール</li>
+                        <li>字幕・吹き替え自動化</li>
+                        <li>ショート動画制作支援</li>
+                    </ul>
+                    <p><strong>市場性：</strong>非常に高い（動画需要爆発的増加）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🎮 ゲーム関連</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>インディーゲーム開発支援</li>
+                        <li>eスポーツプラットフォーム</li>
+                        <li>ゲーム配信者支援ツール</li>
+                        <li>メタバースゲーム開発</li>
+                        <li>ゲーム内広告プラットフォーム</li>
+                    </ul>
+                    <p><strong>市場性：</strong>非常に高い（ゲーム市場は安定成長）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🎪 イベント Tech</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>電子チケット・入場管理システム</li>
+                        <li>バーチャルライブプラットフォーム</li>
+                        <li>ファンクラブ運営 SaaS</li>
+                        <li>グッズ EC 統合サービス</li>
+                        <li>イベント企画マッチングサービス</li>
+                    </ul>
+                    <p><strong>市場性：</strong>高い（ライブエンタメ市場復活）</p>
+                </div>
+
+                <div class="card">
+                    <h4>📱 クリエイター支援</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>クリエイター向けファイナンスサービス</li>
+                        <li>スキルシェアプラットフォーム</li>
+                        <li>ポートフォリオ作成ツール</li>
+                        <li>案件マッチングサービス</li>
+                        <li>クリエイター教育プログラム</li>
+                    </ul>
+                    <p><strong>市場性：</strong>高い（個人クリエイター急増）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🤖 AI × エンタメ</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>AI アバター生成</li>
+                        <li>バーチャルインフルエンサー制作</li>
+                        <li>AI 脚本・シナリオ生成</li>
+                        <li>パーソナライズドコンテンツ配信</li>
+                        <li>ヒット予測 AI</li>
+                    </ul>
+                    <p><strong>市場性：</strong>非常に高い（最先端技術領域）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🌐 NFT・Web3</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>音楽・アート NFT プラットフォーム</li>
+                        <li>ファントークン発行サービス</li>
+                        <li>メタバースコンサート会場運営</li>
+                        <li>デジタル収集品マーケットプレイス</li>
+                        <li>DAO 型ファンコミュニティ</li>
+                    </ul>
+                    <p><strong>市場性：</strong>中〜高（新興市場、将来性大）</p>
+                </div>
+
+                <div class="card">
+                    <h4>📊 データ・分析</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>視聴データ分析プラットフォーム</li>
+                        <li>SNS トレンド分析ツール</li>
+                        <li>インフルエンサーマーケティング支援</li>
+                        <li>チケット価格最適化 AI</li>
+                        <li>ファンエンゲージメント分析</li>
+                    </ul>
+                    <p><strong>市場性：</strong>高い（データドリブン経営の需要）</p>
+                </div>
+
+                <div class="card">
+                    <h4>🎓 教育・育成</h4>
+                    <p><strong>事業機会：</strong></p>
+                    <ul>
+                        <li>クリエイター向けオンラインスクール</li>
+                        <li>メンターマッチングサービス</li>
+                        <li>VR トレーニングプログラム</li>
+                        <li>業界特化型求人サービス</li>
+                        <li>クリエイター認定制度</li>
+                    </ul>
+                    <p><strong>市場性：</strong>中〜高（人材育成は常にニーズ）</p>
+                </div>
+            </div>
+
+            <h3>ビジネス成功のための重要ポイント</h3>
+
+            <div class="highlight">
+                <h3>1. クリエイターの課題を深く理解する</h3>
+                <ul>
+                    <li>実際のクリエイター（音楽家、映像作家、ゲーム開発者等）と対話</li>
+                    <li>制作現場に入り込み、ペインポイントを肌で感じる</li>
+                    <li>収益化の課題、制作フローの非効率を把握</li>
+                    <li>既存ツール・サービスの不満点を調査</li>
+                </ul>
+            </div>
+
+            <div class="info">
+                <h3>2. ファンとのエンゲージメントを重視</h3>
+                <ul>
+                    <li>単なる消費ではなく、ファンとの双方向コミュニケーション</li>
+                    <li>コミュニティ形成、ファン同士の交流促進</li>
+                    <li>ファンがクリエイターを直接支援できる仕組み</li>
+                    <li>ファンの声をコンテンツ制作に反映</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <h3>3. テクノロジーとクリエイティビティの両立</h3>
+                <ul>
+                    <li>効率化だけでなく、創作の質も向上させる</li>
+                    <li>AI はクリエイターの敵ではなく、パートナーとして位置づけ</li>
+                    <li>使いやすい UI/UX、クリエイターに優しいデザイン</li>
+                    <li>テクノロジーに詳しくない人でも使えるシンプルさ</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>4. グローバル視点を持つ</h4>
+                <ul>
+                    <li><strong>最初から世界市場を見据える：</strong>日本だけでなく海外展開を前提に設計</li>
+                    <li><strong>多言語対応：</strong>英語、中国語、韓国語など主要言語に対応</li>
+                    <li><strong>海外プラットフォーム連携：</strong>Spotify、YouTube、Steamなどと連携</li>
+                    <li><strong>現地パートナー：</strong>海外の配信サービス、プロダクションと提携</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>5. ビジネスモデルの設計</h4>
+                <ul>
+                    <li><strong>SaaS 型：</strong>月額課金でクリエイター向けツール提供（安定収益）</li>
+                    <li><strong>マーケットプレイス型：</strong>取引手数料モデル（NFT、楽曲配信等）</li>
+                    <li><strong>広告モデル：</strong>無料提供 + 広告収益（リーチ最大化）</li>
+                    <li><strong>レベニューシェア：</strong>クリエイターの収益の一部を受け取る</li>
+                    <li><strong>ハイブリッド：</strong>複数のモデルを組み合わせてリスク分散</li>
+                </ul>
+            </div>
+
+            <h3>市場参入のステップ</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Step 1: ニッチを攻める</h4>
+                    <ul>
+                        <li>特定ジャンル・特定課題に絞る</li>
+                        <li>小さなコミュニティで熱狂的支持を得る</li>
+                        <li>競合の少ない領域を選ぶ</li>
+                        <li>アーリーアダプターを巻き込む</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Step 2: MVP でテスト</h4>
+                    <ul>
+                        <li>最小機能で素早くローンチ</li>
+                        <li>クリエイターと一緒に開発</li>
+                        <li>フィードバックループを高速化</li>
+                        <li>失敗を恐れず繰り返し改善</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Step 3: コミュニティ形成</h4>
+                    <ul>
+                        <li>熱心なユーザーをアンバサダーに</li>
+                        <li>Discord、SNS でコミュニティ運営</li>
+                        <li>ユーザー同士の交流を促進</li>
+                        <li>成功事例を作りシェア</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Step 4: 横展開・スケール</h4>
+                    <ul>
+                        <li>成功したモデルを他ジャンルへ</li>
+                        <li>海外展開を本格化</li>
+                        <li>資金調達で一気に拡大</li>
+                        <li>M&A で機能拡充</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning">
+                <h3>⚠️ 注意すべきポイント</h3>
+                <ul>
+                    <li><strong>著作権への配慮：</strong>権利侵害リスクを徹底的に排除、法務体制の整備</li>
+                    <li><strong>マネタイズのタイミング：</strong>早すぎる課金はユーザー離れを招く</li>
+                    <li><strong>プラットフォームリスク：</strong>YouTube、Apple等の規約変更リスク</li>
+                    <li><strong>トレンドの移り変わり：</strong>流行に左右されない本質的価値を</li>
+                    <li><strong>競合の多さ：</strong>差別化要素を明確に、ニッチで勝つ</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 起業家の事業提案 -->
+        <section id="entrepreneur" class="section">
+            <h2>🚀 優秀な起業家としての事業提案</h2>
+
+            <div class="highlight">
+                <h3>私が選ぶ課題：音楽クリエイターの収益最大化プラットフォーム</h3>
+                <p>インディーズ音楽クリエイターが<strong>「作ること」に集中できる</strong>環境を作ります。配信、プロモーション、グッズ販売、ライブ配信、ファンクラブ運営を1つのプラットフォームで完結させ、クリエイターの収益を最大化します。</p>
+            </div>
+
+            <h3>なぜこの課題なのか？</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>❶ 急増するインディーズアーティスト</h4>
+                    <p>TikTok、YouTubeの普及により、<strong>誰でも音楽を発表できる時代</strong>に。しかし、配信、宣伝、収益化は別々のサービスを使う必要があり、非常に複雑で時間がかかります。</p>
+                </div>
+                <div class="card">
+                    <h4>❷ ストリーミング収益の低さ</h4>
+                    <p>Spotify で1再生 0.3-0.5円。10万回再生でも<strong>3-5万円</strong>しか稼げません。他の収益源を組み合わせないと生活できないのが現実です。</p>
+                </div>
+                <div class="card">
+                    <h4>❸ ファンとの直接的なつながり</h4>
+                    <p>大手プラットフォームではファンとの直接交流が困難。アーティストとファンが<strong>ダイレクトにつながれる</strong>仕組みが求められています。</p>
+                </div>
+                <div class="card">
+                    <h4>❹ グローバル市場へのアクセス</h4>
+                    <p>日本の音楽は海外でも人気。しかし、個人アーティストが<strong>世界中に配信・宣伝</strong>するのは困難です。この壁を取り除けば大きな機会があります。</p>
+                </div>
+            </div>
+
+            <h3>事業コンセプト：「SoundForge（サウンドフォージ）」</h3>
+
+            <div class="startup-card">
+                <h4>製品概要</h4>
+                <div class="tag">オールインワン</div>
+                <div class="tag">クリエイターファースト</div>
+                <div class="tag">グローバル展開</div>
+                <div class="tag">Web3 対応</div>
+
+                <p><strong>SoundForge とは？</strong></p>
+                <p>音楽クリエイターのための<strong>統合収益化プラットフォーム</strong>。配信、グッズ販売、ファンクラブ、ライブ配信、NFT 販売など、すべての収益源を1つのダッシュボードで管理。クリエイターは音楽制作に集中できます。</p>
+
+                <h4 style="margin-top: 25px; color: #ff6b6b;">主要機能</h4>
+                <ul>
+                    <li><strong>①グローバル配信：</strong>Spotify、Apple Music、YouTube Music など世界中のストリーミングサービスへワンクリックで配信</li>
+                    <li><strong>②ファンクラブ運営：</strong>月額制ファンクラブ、限定コンテンツ配信、メンバー限定イベント</li>
+                    <li><strong>③ライブ配信：</strong>投げ銭機能付きライブ配信、有料配信イベント開催</li>
+                    <li><strong>④グッズ EC：</strong>Tシャツ、CD、ステッカーなどグッズ販売（在庫管理不要のプリントオンデマンド）</li>
+                    <li><strong>⑤音楽 NFT：</strong>限定音源を NFT として販売、ファンが保有・トレード可能</li>
+                    <li><strong>⑥プロモーション支援：</strong>SNS 自動投稿、プレイリスト投稿支援、AIによるリーチ最大化</li>
+                    <li><strong>⑦収益ダッシュボード：</strong>すべての収益を一元管理、データ可視化、税務サポート</li>
+                </ul>
+            </div>
+
+            <h3>ビジネスモデル</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>💰 収益構造</h4>
+                    <ul>
+                        <li><strong>基本プラン：</strong>無料（配信機能のみ、手数料15%）</li>
+                        <li><strong>プロプラン：</strong>月額2,980円（全機能、手数料10%）</li>
+                        <li><strong>プレミアムプラン：</strong>月額9,800円（優先サポート、手数料5%、プロモーション支援）</li>
+                        <li><strong>NFT 販売手数料：</strong>販売額の10%</li>
+                        <li><strong>グッズ販売マージン：</strong>売上の20-30%</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🎯 ターゲット顧客</h4>
+                    <ul>
+                        <li><strong>Phase 1：</strong>インディーズアーティスト（月収10-50万円層）</li>
+                        <li><strong>Phase 2：</strong>メジャーデビュー前のアーティスト</li>
+                        <li><strong>Phase 3：</strong>ポッドキャスター、VTuber など音声クリエイター</li>
+                        <li><strong>Phase 4：</strong>海外アーティスト（アジア→欧米）</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>📈 収益予測（5年計画）</h4>
+                    <ul>
+                        <li><strong>Year 1：</strong>1,000 アーティスト、売上5,000万円</li>
+                        <li><strong>Year 2：</strong>5,000 アーティスト、売上3億円</li>
+                        <li><strong>Year 3：</strong>2万 アーティスト、売上15億円</li>
+                        <li><strong>Year 5：</strong>10万 アーティスト、売上100億円+（海外含む）</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>💡 差別化戦略</h4>
+                    <ul>
+                        <li>配信だけでなく<strong>収益化全体</strong>をサポート</li>
+                        <li>Web3/NFT にネイティブ対応</li>
+                        <li>クリエイターの手取りを最大化（業界最低水準の手数料）</li>
+                        <li>グローバル対応（多言語、多通貨）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Go-to-Market 戦略</h3>
+
+            <div class="success">
+                <h4>Phase 1: コミュニティ形成（0-12ヶ月）</h4>
+                <ul>
+                    <li><strong>MVP ローンチ：</strong>3ヶ月で最小機能（配信+ファンクラブ）をリリース</li>
+                    <li><strong>アーリーアダプター獲得：</strong>100名の熱心なアーティストをアンバサダーに</li>
+                    <li><strong>成功事例作り：</strong>「月収10万→30万円達成」などの事例を創出</li>
+                    <li><strong>シード調達：</strong>3,000万円-5,000万円調達（エンジェル、個人投資家）</li>
+                </ul>
+            </div>
+
+            <div class="info">
+                <h4>Phase 2: 機能拡充・認知拡大（12-36ヶ月）</h4>
+                <ul>
+                    <li><strong>機能追加：</strong>ライブ配信、グッズ EC、NFT 販売を順次リリース</li>
+                    <li><strong>プロモーション：</strong>TikTok、YouTube での広告、インフルエンサー起用</li>
+                    <li><strong>音楽メディア連携：</strong>音楽ニュースサイト、プレイリストキュレーターと提携</li>
+                    <li><strong>シリーズ A：</strong>3-5億円調達（VC、事業会社）</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h4>Phase 3: グローバル展開（36ヶ月以降）</h4>
+                <ul>
+                    <li><strong>海外展開：</strong>英語圏（米国、英国）、アジア（韓国、台湾、タイ）</li>
+                    <li><strong>現地パートナー：</strong>各国の音楽プロダクション、プロモーターと提携</li>
+                    <li><strong>メジャーレーベル連携：</strong>レーベルの新人発掘ツールとして採用</li>
+                    <li><strong>Exit：</strong>Spotify、Apple、Sonyなどへの M&A、または IPO</li>
+                </ul>
+            </div>
+
+            <h3>なぜ私がこの事業で成功できるのか？</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 クリエイター視点</h4>
+                    <p>自分自身も音楽制作の経験があり、<strong>クリエイターの苦労を肌で理解</strong>。プロダクトに現場の声が確実に反映されます。</p>
+                </div>
+                <div class="card">
+                    <h4>💻 テック × エンタメ</h4>
+                    <p>テクノロジーとエンタメ、両方のバックグラウンドを持ち、<strong>技術で解決できる課題</strong>を見極められます。</p>
+                </div>
+                <div class="card">
+                    <h4>🌏 グローバルマインド</h4>
+                    <p>最初から<strong>世界市場を見据えた設計</strong>。英語、中国語対応も初日からリリースし、国境を越えて展開します。</p>
+                </div>
+                <div class="card">
+                    <h4>🤝 コミュニティ重視</h4>
+                    <p>クリエイターとファン、双方のコミュニティを大切にし、<strong>全員が Win-Win になる</strong>プラットフォームを作ります。</p>
+                </div>
+            </div>
+
+            <div class="warning">
+                <h3>想定されるリスクと対策</h3>
+                <ul>
+                    <li><strong>競合リスク：</strong>大手参入（Spotify、Apple）→ ニッチ攻略、コミュニティの強固さで差別化</li>
+                    <li><strong>収益化の難しさ：</strong>初期ユーザーの収益が低い → 成功事例を作り、ノウハウ提供でサポート</li>
+                    <li><strong>著作権問題：</strong>違法アップロード → AI 検知システム導入、厳格な審査体制</li>
+                    <li><strong>海外展開の壁：</strong>現地の法規制、文化の違い → 現地パートナーと提携、段階的展開</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <h3>5年後のビジョン</h3>
+                <p><strong>「SoundForge で音楽活動を始める」が当たり前の世界に</strong></p>
+                <p>5年後、日本のインディーズアーティストの<strong>30%以上が SoundForge を利用</strong>し、累計<strong>10万人以上のクリエイター</strong>が登録。年間<strong>100億円以上の売上</strong>を達成し、クリエイターに年間<strong>80億円以上を還元</strong>。海外展開も本格化し、<strong>世界中の音楽クリエイターを支えるプラットフォーム</strong>として認知されている。</p>
+            </div>
+        </section>
+
+        <!-- Sony の戦略 -->
+        <section id="sony" class="section">
+            <h2>🎮 Sonyが取り組むべきエンタメ事業戦略</h2>
+
+            <div class="highlight">
+                <h3>Sony の強みを活かした「クロスメディア・エコシステム」戦略</h3>
+                <p>Sony が持つ<strong>音楽、映画、ゲーム、エレクトロニクス</strong>の総合力を活かし、IP を中心とした巨大なエンタメエコシステムを構築します。1つのコンテンツを多角的に展開し、グローバル市場を制覇します。</p>
+            </div>
+
+            <h3>なぜ Sony がエンタメ事業に本気で取り組むべきか？</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>❶ 唯一無二のポートフォリオ</h4>
+                    <p>音楽（Sony Music）、映画（Sony Pictures）、ゲーム（PlayStation）、エレクトロニクス（カメラ、オーディオ）を<strong>全て持つ唯一の企業</strong>。この総合力は他社には真似できません。</p>
+                </div>
+                <div class="card">
+                    <h4>❷ 強力な IP 資産</h4>
+                    <p>スパイダーマン、ゴースト・オブ・ツシマ、ソニック、アニメ作品など、<strong>世界的に人気の IP</strong> を多数保有。これらを最大活用すれば巨大な収益源に。</p>
+                </div>
+                <div class="card">
+                    <h4>❸ グローバルネットワーク</h4>
+                    <p>世界中に販売網、スタジオ、開発拠点を保有。<strong>日本発のコンテンツを世界に届ける</strong>最強のインフラを持っています。</p>
+                </div>
+                <div class="card">
+                    <h4>❹ 技術力</h4>
+                    <p>映像技術、音響技術、センサー技術など、<strong>最先端のテクノロジー</strong>を保有。これをエンタメに活かせば、他社を圧倒できます。</p>
+                </div>
+            </div>
+
+            <h3>戦略1：IP 中心のクロスメディア展開</h3>
+
+            <div class="startup-card">
+                <h4>「Sony Universe（ソニーユニバース）」</h4>
+                <div class="tag">IP 統合管理</div>
+                <div class="tag">映画×ゲーム×音楽</div>
+                <div class="tag">グローバル展開</div>
+
+                <p><strong>コンセプト：</strong></p>
+                <p>1つの IP を<strong>映画、ゲーム、音楽、グッズ、テーマパーク</strong>など、あらゆるメディアで展開。Marvel Cinematic Universe（MCU）のような巨大エコシステムを Sony IP で構築。</p>
+
+                <h4 style="margin-top: 25px; color: #c44569;">展開例：「ゴースト・オブ・ツシマ」ユニバース</h4>
+                <ul>
+                    <li><strong>ゲーム：</strong>PlayStation で大ヒット作としてすでに確立</li>
+                    <li><strong>映画：</strong>Sony Pictures が実写映画化（ハリウッド大作）</li>
+                    <li><strong>アニメ：</strong>日本のアニメスタジオと連携してアニメシリーズ制作</li>
+                    <li><strong>音楽：</strong>サウンドトラック、テーマソングを Sony Music からリリース</li>
+                    <li><strong>グッズ・フィギュア：</strong>世界中で販売、コレクター向け高級版も</li>
+                    <li><strong>テーマパーク：</strong>USJ などでアトラクション展開</li>
+                    <li><strong>小説・漫画：</strong>ストーリーを拡張、世界観を深める</li>
+                </ul>
+
+                <h4 style="margin-top: 25px; color: #c44569;">収益モデル</h4>
+                <ul>
+                    <li><strong>ゲーム売上：</strong>1,000万本 × 7,000円 = 700億円</li>
+                    <li><strong>映画興行：</strong>世界興行収入 500-1,000億円+</li>
+                    <li><strong>配信収益：</strong>Netflix、Prime Video への版権販売</li>
+                    <li><strong>グッズ・ライセンス：</strong>年間100-200億円</li>
+                    <li><strong>音楽配信：</strong>サントラ、配信、CD 売上</li>
+                    <li><strong>合計：</strong>1つの IP で年間 1,500億円以上の収益可能</li>
+                </ul>
+            </div>
+
+            <h3>戦略2：次世代プラットフォーム「Sony Stage」</h3>
+
+            <div class="startup-card">
+                <h4>「Sony Stage（ソニーステージ）」</h4>
+                <div class="tag">統合配信サービス</div>
+                <div class="tag">サブスク</div>
+                <div class="tag">オリジナルコンテンツ</div>
+
+                <p><strong>コンセプト：</strong></p>
+                <p>Sony のすべてのエンタメコンテンツにアクセスできる<strong>統合サブスクリプションサービス</strong>。Netflix + Spotify + PlayStation Plus を統合したような存在。</p>
+
+                <h4 style="margin-top: 25px; color: #c44569;">サービス内容</h4>
+                <ul>
+                    <li><strong>映画・ドラマ：</strong>Sony Pictures の映画、オリジナルドラマ見放題</li>
+                    <li><strong>音楽：</strong>Sony Music の楽曲、プレイリスト聴き放題</li>
+                    <li><strong>ゲーム：</strong>PlayStation のゲームカタログ遊び放題</li>
+                    <li><strong>アニメ：</strong>Sony 出資・制作のアニメ作品</li>
+                    <li><strong>ライブ配信：</strong>アーティストのライブ、ゲーム実況、舞台公演</li>
+                    <li><strong>限定コンテンツ：</strong>メンバー限定イベント、先行配信</li>
+                </ul>
+
+                <h4 style="margin-top: 25px; color: #c44569;">料金プラン</h4>
+                <ul>
+                    <li><strong>ベーシック：</strong>月額1,980円（映画+音楽）</li>
+                    <li><strong>スタンダード：</strong>月額2,980円（映画+音楽+ゲーム）</li>
+                    <li><strong>プレミアム：</strong>月額4,980円（全コンテンツ+限定特典）</li>
+                    <li><strong>ファミリープラン：</strong>月額7,980円（6人まで利用可能）</li>
+                </ul>
+
+                <h4 style="margin-top: 25px; color: #c44569;">収益予測</h4>
+                <ul>
+                    <li><strong>目標：</strong>グローバルで5,000万人の会員獲得</li>
+                    <li><strong>平均単価：</strong>月額3,000円</li>
+                    <li><strong>年間売上：</strong>5,000万人 × 3,000円 × 12ヶ月 = 1.8兆円</li>
+                </ul>
+            </div>
+
+            <h3>戦略3：メタバース・バーチャルライブ事業</h3>
+
+            <div class="startup-card">
+                <h4>「Sony Virtual Arena（ソニーバーチャルアリーナ）」</h4>
+                <div class="tag">メタバース</div>
+                <div class="tag">VR/AR</div>
+                <div class="tag">バーチャルライブ</div>
+
+                <p><strong>コンセプト：</strong></p>
+                <p>世界中どこからでも参加できる<strong>バーチャルライブ・イベント空間</strong>。PlayStation VR2、スマホ、PCから参加可能。アーティストライブ、ゲームイベント、映画プレミア上映など多彩なイベントを開催。</p>
+
+                <h4 style="margin-top: 25px; color: #c44569;">提供内容</h4>
+                <ul>
+                    <li><strong>バーチャルライブ：</strong>Sony Music 所属アーティストのライブをVR空間で開催</li>
+                    <li><strong>ゲームイベント：</strong>PlayStation の新作発表会、eスポーツ大会</li>
+                    <li><strong>映画プレミア：</strong>新作映画の世界同時上映イベント</li>
+                    <li><strong>ファンミーティング：</strong>アーティスト・俳優と直接交流</li>
+                    <li><strong>バーチャルグッズ：</strong>アバター用衣装、アイテム販売</li>
+                    <li><strong>NFT 記念品：</strong>イベント参加証明 NFT、限定デジタルアート</li>
+                </ul>
+
+                <h4 style="margin-top: 25px; color: #c44569;">収益モデル</h4>
+                <ul>
+                    <li><strong>チケット販売：</strong>1イベント 3,000-10,000円、世界中から数十万人参加</li>
+                    <li><strong>バーチャルグッズ：</strong>アバター衣装、デジタルアイテム販売</li>
+                    <li><strong>広告・スポンサー：</strong>仮想空間内の広告枠販売</li>
+                    <li><strong>NFT 販売：</strong>限定デジタルアート、記念 NFT</li>
+                </ul>
+            </div>
+
+            <h3>戦略4：AI 活用のクリエイター支援ツール</h3>
+
+            <div class="startup-card">
+                <h4>「Sony Creative Suite（ソニークリエイティブスイート）」</h4>
+                <div class="tag">AI ツール</div>
+                <div class="tag">クリエイター支援</div>
+                <div class="tag">B2B/B2C</div>
+
+                <p><strong>コンセプト：</strong></p>
+                <p>Sony の AI 技術を活用した<strong>クリエイター向け制作ツール群</strong>。音楽制作、動画編集、ゲーム開発をAIでアシストし、クリエイターの生産性を劇的に向上。</p>
+
+                <h4 style="margin-top: 25px; color: #c44569;">製品ラインナップ</h4>
+                <ul>
+                    <li><strong>AI Music Studio：</strong>AI作曲・編曲支援、自動ミキシング・マスタリング</li>
+                    <li><strong>AI Video Editor：</strong>動画の自動編集、カット割り提案、エフェクト自動適用</li>
+                    <li><strong>AI Scriptwriter：</strong>脚本・シナリオ作成支援、ストーリー展開提案</li>
+                    <li><strong>AI Voice Synthesizer：</strong>リアルな音声合成、多言語対応</li>
+                    <li><strong>AI Game Engine：</strong>ゲーム開発の効率化、NPC の自動生成</li>
+                </ul>
+
+                <h4 style="margin-top: 25px; color: #c44569;">ビジネスモデル</h4>
+                <ul>
+                    <li><strong>個人クリエイター：</strong>月額980円-9,800円のサブスク</li>
+                    <li><strong>プロフェッショナル：</strong>月額3-10万円、企業向けライセンス</li>
+                    <li><strong>エンタープライズ：</strong>大手制作会社向けカスタマイズ版</li>
+                </ul>
+            </div>
+
+            <h3>戦略的パートナーシップ</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎬 映画スタジオ</h4>
+                    <p>Disney、Warner Bros. などと共同制作。<strong>グローバルヒット作</strong>を生み出し、興行収入とライセンス収益を最大化。</p>
+                </div>
+                <div class="card">
+                    <h4>🎮 ゲーム会社</h4>
+                    <p>任天堂以外の主要ゲーム会社と連携し、PlayStation プラットフォームを強化。<strong>独占タイトル</strong>を増やす。</p>
+                </div>
+                <div class="card">
+                    <h4>📱 テック企業</h4>
+                    <p>Apple、Google と連携し、配信サービスを強化。<strong>技術面での協業</strong>でユーザー体験を向上。</p>
+                </div>
+                <div class="card">
+                    <h4>🌏 アジア市場</h4>
+                    <p>中国、韓国、インドのエンタメ企業と提携。<strong>アジア市場を攻略</strong>し、次の成長エンジンに。</p>
+                </div>
+            </div>
+
+            <h3>投資計画と収益予測</h3>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">5年間</div>
+                    <div class="label">投資期間</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">1兆円</div>
+                    <div class="label">総投資額</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">5兆円</div>
+                    <div class="label">5年後の年間売上目標</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">15%</div>
+                    <div class="label">営業利益率目標</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <h4>投資配分</h4>
+                <ul>
+                    <li><strong>コンテンツ制作：</strong>5,000億円（50%）- 映画、ゲーム、音楽制作</li>
+                    <li><strong>プラットフォーム開発：</strong>2,000億円（20%）- Sony Stage、メタバース構築</li>
+                    <li><strong>M&A・IP 取得：</strong>2,000億円（20%）- スタジオ買収、IP 取得</li>
+                    <li><strong>マーケティング：</strong>1,000億円（10%）- グローバルプロモーション</li>
+                </ul>
+            </div>
+
+            <h3>なぜ Sony がこの戦略で成功できるのか？</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 統合力</h4>
+                    <p>音楽、映画、ゲーム、デバイスを<strong>全て自社で保有</strong>。この統合力で、他社には真似できないシナジーを生み出せます。</p>
+                </div>
+                <div class="card">
+                    <h4>💰 資金力</h4>
+                    <p>1兆円規模の投資ができる<strong>圧倒的な資金力</strong>。大規模なコンテンツ制作、プラットフォーム構築が可能。</p>
+                </div>
+                <div class="card">
+                    <h4>🌏 グローバルブランド</h4>
+                    <p>世界中で認知された<strong>Sony ブランド</strong>。信頼性と品質の高さで、グローバル展開がスムーズ。</p>
+                </div>
+                <div class="card">
+                    <h4>🎨 IP 資産</h4>
+                    <p>スパイダーマン、PlayStation IP など、<strong>世界的に人気の IP</strong> を多数保有。これを最大活用できます。</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>10年後のビジョン：エンタメ業界のグローバルリーダーへ</h3>
+                <p><strong>「Sony = エンターテインメント」が世界共通認識に</strong></p>
+                <p>10年後、Sony はエンタメ業界の<strong>グローバルトップ企業</strong>として確固たる地位を確立。エンタメ事業の売上が<strong>5兆円を超え</strong>、Netflix、Disney に並ぶ存在に。Sony Stage は世界中で<strong>1億人以上</strong>の会員を獲得し、バーチャルアリーナでは毎月<strong>数百万人</strong>がイベントに参加。Sony IP は映画、ゲーム、音楽、グッズなど<strong>あらゆるメディア</strong>で展開され、世界中で愛されている。</p>
+            </div>
+
+            <div class="success">
+                <h3>Sony だからこそできること</h3>
+                <p>スタートアップは「速さ」で勝負しますが、Sony は「総合力」と「IP 資産」で勝負します。エンタメは<strong>長期的な投資と継続的なコンテンツ供給</strong>が必要な事業。だからこそ、Sony のような大企業が本気で取り組む価値があります。</p>
+                <p>そして、Sony には「感動を創る」という DNA があります。エンタメ事業は、まさにこの DNA を最大限に発揮できる<strong>最重要事業</strong>なのです。</p>
+            </div>
+        </section>
+
+        <!-- まとめ -->
+        <section class="section">
+            <h2>📚 まとめ</h2>
+
+            <div class="highlight">
+                <h3>エンタメ業界は「創造性×テクノロジー」の融合市場</h3>
+                <p>デジタル化、AI、メタバースなど新技術により、エンタメ業界は大きな変革期にあります。従来のビジネスモデルが崩れる一方で、<strong>新しいチャンスが無数に生まれています</strong>。</p>
+            </div>
+
+            <div class="success">
+                <h3>クリエイターファーストが成功の鍵</h3>
+                <p>エンタメの本質は「人が人を楽しませること」。テクノロジーはあくまで手段であり、<strong>クリエイターとファンを幸せにする</strong>ビジネスこそが成功します。</p>
+            </div>
+
+            <div class="info">
+                <h3>日本のコンテンツ力は世界トップクラス</h3>
+                <p>アニメ、ゲーム、音楽など、日本発のコンテンツは世界中で愛されています。この強みを活かせば、<strong>グローバル市場で大きく成功できる</strong>可能性があります。</p>
+            </div>
+
+            <h3>次のアクションステップ</h3>
+            <ol>
+                <li><strong>クリエイターと話す：</strong>実際のクリエイターの課題を直接ヒアリング</li>
+                <li><strong>トレンドをキャッチ：</strong>TikTok、YouTube、Spotify で今何が流行っているか観察</li>
+                <li><strong>技術を学ぶ：</strong>AI、メタバース、Web3 など最新技術を理解する</li>
+                <li><strong>小さく始める：</strong>MVP を素早く作り、クリエイターと一緒にテスト</li>
+                <li><strong>コミュニティを作る：</strong>熱狂的なファンを集め、共に成長する</li>
+            </ol>
+
+            <div class="card">
+                <h4>🔗 参考リソース</h4>
+                <ul>
+                    <li><strong>経済産業省：</strong>コンテンツ産業の統計データ、支援制度</li>
+                    <li><strong>文化庁：</strong>著作権制度、クリエイター支援情報</li>
+                    <li><strong>業界団体：</strong>日本音楽制作者連盟、日本動画協会など</li>
+                    <li><strong>プラットフォーム：</strong>Spotify for Artists、YouTube Creator Academy</li>
+                    <li><strong>スタートアップ支援：</strong>エンタメ特化型 VC、アクセラレーター</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <div class="scroll-top" onclick="scrollToTop()">↑</div>
+
+    <footer>
+        <p>&copy; 2025 エンタメ業界新規事業研究サイト | あなたの新規事業の成功を応援します</p>
+    </footer>
+
+    <script>
+        // スムーススクロール
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // トップへ戻るボタン
+        const scrollTopBtn = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // セクションのフェードインアニメーション
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // アクティブナビゲーションのハイライト
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('nav a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = '';
+                link.style.color = '#ff6b6b';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.background = '#ff6b6b';
+                    link.style.color = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
